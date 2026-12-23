@@ -287,3 +287,18 @@ RP2040 のボード（pico / pico_w）でも同じ 3.2KB を RAM に取る点は
 新規（衝突しない）: `mrbgems/picoruby-usb_midi_device/`（kirikak2 のサブモジュール。MIDoRI と共有。
 RP2 の port を `ports/rp2040/` に、MIDIBASE のトランスポートにするファイルを `mrblib_midibase/` に足した）、`mrbgems/picoruby-adventure_board-usb_midi/`、`lib/adventure_board/usb_midi.rb`、
 `examples/usb_midi/`。
+
+## 16. USB HID 版のビルド（`R2P2_USB_HID`、2026-12-23）
+
+Ruby から `USB::HID` でキーを送るための別のビルド。`R2P2_USB_HID=1` を付けたときに `picoruby-usb-hid` を入れる。
+付けないビルドは gem も USB の構成も変わらない。
+
+キーボード、マウス、コンシューマの HID のインターフェースは、upstream のままどのビルドの USB ディスクリプタにも入っている。
+標準のビルドに無いのは gem のほうで、2 で `picoruby-keyboard` を外したときに依存先として一緒に外れた。
+標準のビルドに戻さず別のビルドにしたのは、2 と同じくヒープのため。
+
+| ファイル | 変更 |
+|---|---|
+| `build_config/r2p2-picoruby-pico2.rb` | `ENV['R2P2_USB_HID']` のときビルド名に `-hid` を足し、`picoruby-usb-hid` を `conf.gem` |
+| `tasks/picoruby/r2p2.rake` | `r2p2_usb_hid?`。`r2p2_variant` が `-hid` を足す（ビルドディレクトリと libmruby の名前）。cmake に渡す定義は無い |
+| `tasks/docker.rake` | `R2P2_USB_HID` をコンテナに渡す |

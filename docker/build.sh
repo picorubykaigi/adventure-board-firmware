@@ -9,9 +9,10 @@ set -euo pipefail
 VM="${VM:-picoruby}"
 BOARD="${BOARD:-pico2}"
 MODE="${MODE:-prod}"
-# The USB MIDI build (R2P2_USB_MIDI set) has build directories of its own;
-# tasks/picoruby/r2p2.rake names them with the same suffix.
-VARIANT="${R2P2_USB_MIDI+-midi}"
+# The USB MIDI build (R2P2_USB_MIDI set) and the USB HID build (R2P2_USB_HID
+# set) have build directories of their own; tasks/picoruby/r2p2.rake names
+# them with the same suffixes.
+VARIANT="${R2P2_USB_MIDI+-midi}${R2P2_USB_HID+-hid}"
 
 cd /work
 
