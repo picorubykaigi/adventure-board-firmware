@@ -76,8 +76,15 @@ def r2p2_usb_midi?
   ENV.key?("R2P2_USB_MIDI")
 end
 
+# R2P2_USB_HID builds the variant that can send keys (picoruby-usb-hid). It
+# changes the gems in libmruby, so like R2P2_USB_MIDI it gets build
+# directories of its own: "-hid".
+def r2p2_usb_hid?
+  ENV.key?("R2P2_USB_HID")
+end
+
 def r2p2_variant
-  r2p2_usb_midi? ? "-midi" : ""
+  "#{r2p2_usb_midi? ? '-midi' : ''}#{r2p2_usb_hid? ? '-hid' : ''}"
 end
 
 def r2p2_def_usb_midi
